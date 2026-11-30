@@ -1,0 +1,241 @@
+.projects-section {
+	width: 100%;
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 6rem 2rem;
+	scroll-margin-top: var(--nav-height);
+}
+
+.projects-header {
+	text-align: center;
+	max-width: 720px;
+	margin: 0 auto 4.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+}
+
+.projects-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.38rem 0.95rem;
+	border-radius: 9999px;
+	background-color: rgba(31, 94, 237, 0.12);
+	border: 1px solid rgba(31, 94, 237, 0.3);
+	color: var(--accent);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.projects-title {
+	font-size: clamp(2rem, 4vw, 3rem);
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	color: var(--text-primary);
+}
+
+.projects-list {
+	display: flex;
+	flex-direction: column;
+	gap: 5.5rem;
+}
+
+.project-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3.5rem;
+	align-items: center;
+}
+
+.project-row.reversed .project-media {
+	order: 2;
+}
+
+.project-row.reversed .project-info {
+	order: 1;
+}
+
+.browser-frame {
+	background-color: #0a0e29;
+	border: 1px solid var(--border-subtle);
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] .browser-frame {
+	background-color: #ffffff;
+	border-color: #e2e8f0;
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.browser-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--border-subtle);
+	background-color: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme='light'] .browser-bar {
+	background-color: #f8fafc;
+}
+
+.browser-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme='light'] .browser-dot {
+	background-color: #cbd5e1;
+}
+
+.browser-image-wrap {
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+}
+
+.browser-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-frame:hover .browser-image {
+	transform: scale(1.02);
+}
+
+.project-info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.15rem;
+}
+
+.project-badge {
+	font-size: 0.84rem;
+	font-weight: 700;
+	color: #60a5fa;
+	letter-spacing: 0.01em;
+}
+
+[data-theme='light'] .project-badge {
+	color: var(--accent);
+}
+
+.project-name {
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--text-primary);
+}
+
+.project-desc {
+	font-size: 0.98rem;
+	line-height: 1.68;
+	color: var(--text-secondary);
+}
+
+.project-stack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+	margin-top: 0.15rem;
+}
+
+.project-tech-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.4rem 0.78rem;
+	border-radius: 10px;
+	background-color: #0d1233;
+	border: 1px solid var(--border-subtle);
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+[data-theme='light'] .project-tech-pill {
+	background-color: #ffffff;
+	border-color: #e2e8f0;
+}
+
+.project-actions {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin-top: 0.35rem;
+	flex-wrap: wrap;
+}
+
+.project-link-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.96rem;
+	font-weight: 700;
+	color: var(--accent);
+	transition: color var(--transition-fast);
+}
+
+.project-link-primary:hover {
+	color: var(--accent-hover);
+}
+
+.project-link-arrow {
+	display: inline-flex;
+	transition: transform 0.25s ease;
+}
+
+.project-link-primary:hover .project-link-arrow {
+	transform: translateX(5px);
+}
+
+.project-link-demo {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: var(--text-secondary);
+	transition: color var(--transition-fast);
+}
+
+.project-link-demo:hover {
+	color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+	.projects-section {
+		padding: 4.5rem 1.5rem;
+	}
+
+	.projects-list {
+		gap: 4rem;
+	}
+
+	.project-row {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.project-row.reversed .project-media,
+	.project-row.reversed .project-info {
+		order: initial;
+	}
+}
+
+@media (max-width: 480px) {
+	.projects-section {
+		padding: 3.5rem 1.25rem;
+	}
+}

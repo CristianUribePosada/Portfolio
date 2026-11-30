@@ -1,0 +1,219 @@
+:root {
+	--bg-primary: #010317;
+	--bg-surface: #0a0e29;
+	--bg-surface-hover: rgba(10, 14, 41, 0.9);
+	--bg-nav: rgba(1, 3, 23, 0.85);
+	--border-subtle: rgba(255, 255, 255, 0.1);
+	--border-hover: rgba(255, 255, 255, 0.22);
+	--accent: #1f5eed;
+	--accent-hover: #1749bd;
+	--accent-glow: rgba(31, 94, 237, 0.32);
+	--text-primary: #ffffff;
+	--text-secondary: #94a3b8;
+	--font-sans:
+		'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--nav-height: 76px;
+	--container-max: 1200px;
+	--transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='light'] {
+	--bg-primary: #f8fafc;
+	--bg-surface: #ffffff;
+	--bg-surface-hover: #f1f5f9;
+	--bg-nav: rgba(248, 250, 252, 0.88);
+	--border-subtle: #e2e8f0;
+	--border-hover: #cbd5e1;
+	--accent: #1f5eed;
+	--accent-hover: #1749bd;
+	--accent-glow: rgba(31, 94, 237, 0.18);
+	--text-primary: #0f172a;
+	--text-secondary: #475569;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	font-family: var(--font-sans);
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	min-height: 100vh;
+	font-family:
+		'Plus Jakarta Sans',
+		-apple-system,
+		BlinkMacSystemFont,
+		sans-serif;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	overflow-x: hidden;
+	transition:
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+main {
+	position: relative;
+	z-index: 2;
+}
+
+a {
+	font-family:
+		'Plus Jakarta Sans',
+		-apple-system,
+		BlinkMacSystemFont,
+		sans-serif;
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input {
+	font-family:
+		'Plus Jakarta Sans',
+		-apple-system,
+		BlinkMacSystemFont,
+		sans-serif;
+}
+
+button {
+	cursor: pointer;
+	border: none;
+	background: none;
+	color: inherit;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+/* Cursor Glow */
+.cursor-glow {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 420px;
+	height: 420px;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 1;
+	background: radial-gradient(circle, rgba(31, 94, 237, 0.14) 0%, transparent 70%);
+	filter: blur(40px);
+	transform: translate(-50%, -50%);
+	will-change: left, top;
+	transition: opacity 0.25s ease;
+}
+
+@media (pointer: coarse) {
+	.cursor-glow {
+		display: none;
+	}
+}
+
+/* Skeleton Loader */
+.skeleton {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(90deg, #0a0e29 25%, #141c4d 50%, #0a0e29 75%);
+	background-size: 200% 100%;
+	animation: skeletonShimmer 1.5s infinite linear;
+}
+
+[data-theme='light'] .skeleton {
+	background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+	background-size: 200% 100%;
+}
+
+@keyframes skeletonShimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Blur-Fade Entrance Animation */
+@keyframes blurFadeIn {
+	from {
+		opacity: 0;
+		filter: blur(12px);
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.blur-fade-in {
+	opacity: 0;
+	animation: blurFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll Reveal */
+.reveal {
+	opacity: 0;
+	filter: blur(10px);
+	transform: translateY(18px);
+	transition:
+		opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+		filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.revealed {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+/* Scrollbar personalizado (Brave, Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: #0b122e;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--accent, #1f5eed);
+	border-radius: 9999px;
+	border: 2px solid #0b122e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: var(--accent-hover, #3570f5);
+}
+
+/* Adaptación para modo claro */
+[data-theme='light'] ::-webkit-scrollbar-track {
+	background: #e2e8f0;
+}
+
+[data-theme='light'] ::-webkit-scrollbar-thumb {
+	border-color: #e2e8f0;
+}
+
+/* Compatibilidad con Firefox */
+@supports not selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: #1f5eed #0b122e;
+	}
+}
