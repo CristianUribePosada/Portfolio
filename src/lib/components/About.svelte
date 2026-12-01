@@ -7,9 +7,9 @@
 	const about = $derived(translations[preferences.lang].about);
 
 	let metricsContainer = $state<HTMLDivElement | null>(null);
-	let metricExperience = $state(1);
-	let metricProjects = $state(1);
-	let metricCourses = $state(1);
+	let metricExperience = $state(0);
+	let metricProjects = $state(0);
+	let metricCourses = $state(0);
 	let metricsAnimated = false;
 
 	function reveal(node: HTMLElement, delay = 0) {
@@ -43,19 +43,23 @@
 		if (metricsAnimated) return;
 		metricsAnimated = true;
 
-		const duration = 1500;
+		const duration = 1400;
 		const start = performance.now();
 
 		const step = (now: number) => {
 			const progress = Math.min((now - start) / duration, 1);
 			const eased = 1 - Math.pow(1 - progress, 3);
 
-			metricExperience = Math.max(1, Math.round(1 + (6 - 1) * eased));
-			metricProjects = Math.max(1, Math.round(1 + (4 - 1) * eased));
-			metricCourses = Math.max(1, Math.round(1 + (2 - 1) * eased));
+			metricExperience = Math.round(6 * eased);
+			metricProjects = Math.round(4 * eased);
+			metricCourses = Math.round(2 * eased);
 
 			if (progress < 1) {
 				requestAnimationFrame(step);
+			} else {
+				metricExperience = 6;
+				metricProjects = 4;
+				metricCourses = 2;
 			}
 		};
 
@@ -64,23 +68,28 @@
 
 	onMount(() => {
 		let metricsObserver: IntersectionObserver | undefined;
+		let startTimeout: ReturnType<typeof setTimeout> | undefined;
+
 		if (metricsContainer) {
 			metricsObserver = new IntersectionObserver(
 				(entries) => {
 					for (const entry of entries) {
 						if (entry.isIntersecting) {
-							animateCounters();
 							metricsObserver?.disconnect();
+							startTimeout = setTimeout(() => {
+								animateCounters();
+							}, 220);
 						}
 					}
 				},
-				{ threshold: 0.15 }
+				{ threshold: 0.55 }
 			);
 			metricsObserver.observe(metricsContainer);
 		}
 
 		return () => {
 			metricsObserver?.disconnect();
+			if (startTimeout) clearTimeout(startTimeout);
 		};
 	});
 </script>
