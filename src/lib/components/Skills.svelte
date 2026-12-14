@@ -1,10 +1,28 @@
 <script lang="ts">
 	import '../css/skills.css';
+	import { onMount } from 'svelte';
 	import Icon from '@iconify/svelte';
 	import { preferences } from '../stores/preferences.svelte';
 	import { skillsData } from '../data/skills';
 
 	const section = $derived(skillsData[preferences.lang]);
+	let layersContainer = $state<HTMLDivElement | null>(null);
+	let iconsReady = $state(false);
+
+	onMount(() => {
+		if (!layersContainer) return;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					iconsReady = true;
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: '200px' }
+		);
+		observer.observe(layersContainer);
+		return () => observer.disconnect();
+	});
 
 	function reveal(node: HTMLElement, delay = 0) {
 		node.classList.add('reveal');
@@ -40,7 +58,7 @@
 		<h2 class="skills-title">{section.title}</h2>
 	</header>
 
-	<div class="skills-layers">
+	<div bind:this={layersContainer} class="skills-layers">
 		{#each section.layers as layer, index (layer.code)}
 			<div class="skill-row" use:reveal={80 + index * 70}>
 				<div class="skill-category">
@@ -51,12 +69,14 @@
 				<div class="skill-items">
 					{#each layer.items as item (item.name)}
 						<span class="skill-pill">
-							<Icon
-								icon={item.icon}
-								width="16"
-								height="16"
-								style={item.color ? `color: ${item.color}` : ''}
-							/>
+							{#if iconsReady}
+								<Icon
+									icon={item.icon}
+									width="16"
+									height="16"
+									style={item.color ? `color: ${item.color}` : ''}
+								/>
+							{/if}
 							<span>{item.name}</span>
 						</span>
 					{/each}

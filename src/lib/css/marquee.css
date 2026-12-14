@@ -38,6 +38,21 @@
 	display: flex;
 	align-items: center;
 	width: max-content;
+	will-change: transform;
+	animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-section:hover .marquee-track {
+	animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+	0% {
+		transform: translate3d(0, 0, 0);
+	}
+	100% {
+		transform: translate3d(-50%, 0, 0);
+	}
 }
 
 .marquee-group {

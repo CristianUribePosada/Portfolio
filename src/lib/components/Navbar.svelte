@@ -3,7 +3,8 @@
 	import { page } from '$app/state';
 	import { preferences } from '../stores/preferences.svelte';
 	import { translations } from '../data/translations';
-	import logo from '../assets/logo.png';
+	// @ts-expect-error vite-imagetools query
+	import logo from '../assets/logo.png?w=80&h=80&format=webp&quality=80';
 	import Icon from '@iconify/svelte';
 
 	let menuOpen = $state(false);

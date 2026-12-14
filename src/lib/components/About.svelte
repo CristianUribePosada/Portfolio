@@ -9,7 +9,7 @@
 	let metricsContainer = $state<HTMLDivElement | null>(null);
 	let metricExperience = $state(6);
 	let metricProjects = $state(4);
-	let metricCourses = $state(2);
+	let metricCourses = $state(4);
 	let metricsAnimated = false;
 
 	function reveal(node: HTMLElement, delay = 0) {
@@ -49,7 +49,7 @@
 		) {
 			metricExperience = 6;
 			metricProjects = 4;
-			metricCourses = 2;
+			metricCourses = 4;
 			return;
 		}
 
@@ -62,14 +62,14 @@
 
 			metricExperience = Math.round(6 * eased);
 			metricProjects = Math.round(4 * eased);
-			metricCourses = Math.round(2 * eased);
+			metricCourses = Math.round(4 * eased);
 
 			if (progress < 1) {
 				requestAnimationFrame(step);
 			} else {
 				metricExperience = 6;
 				metricProjects = 4;
-				metricCourses = 2;
+				metricCourses = 4;
 			}
 		};
 

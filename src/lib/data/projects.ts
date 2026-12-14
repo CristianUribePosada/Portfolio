@@ -1,8 +1,12 @@
 import type { Language } from '../stores/preferences.svelte';
-import drawImg from '#lib/assets/draw.png';
-import udeaImg from '#lib/assets/proyectoUdeA.png';
-import athletaImg from '#lib/assets/Athleta.png';
-import morsenapImg from '#lib/assets/MorseNap.png';
+// @ts-expect-error vite-imagetools query
+import drawImg from '#lib/assets/draw.png?w=640&format=webp&quality=78';
+// @ts-expect-error vite-imagetools query
+import udeaImg from '#lib/assets/proyectoUdeA.png?w=640&format=webp&quality=78';
+// @ts-expect-error vite-imagetools query
+import athletaImg from '#lib/assets/Athleta.png?w=640&format=webp&quality=78';
+// @ts-expect-error vite-imagetools query
+import morsenapImg from '#lib/assets/MorseNap.png?w=640&format=webp&quality=78';
 
 export interface ProjectTech {
 	name: string;

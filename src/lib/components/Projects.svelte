@@ -54,6 +54,8 @@
 							<img
 								src={project.image}
 								alt={project.imageAlt}
+								width="800"
+								height="500"
 								loading="lazy"
 								decoding="async"
 								class="browser-image"

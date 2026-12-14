@@ -30,6 +30,7 @@
 	<title>Cristian Uribe | Software Developer</title>
 	<meta
 		name="description"
+		content="Portafolio de Cristian Uribe, Desarrollador de Software enfocado en aplicaciones web rápidas, interfaces modernas y bases de datos."
 	/>
 	<link rel="icon" type="image/svg+xml" href={favicon} />
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

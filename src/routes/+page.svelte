@@ -1,7 +1,8 @@
 <script lang="ts">
 	import '../lib/css/hero.css';
 	import { onMount } from 'svelte';
-	import profilePhoto from '#lib/assets/Profile.webp';
+	// @ts-expect-error vite-imagetools query
+	import profilePhoto from '#lib/assets/Profile.webp?w=400&format=webp&quality=75';
 	import TechMarquee from '../lib/components/TechMarquee.svelte';
 	import About from '../lib/components/About.svelte';
 	import Experience from '../lib/components/Experience.svelte';
@@ -102,24 +103,30 @@
 
 		timerId = setTimeout(tick, 400);
 
-		let rafId: number;
-		const animatePhoto = () => {
-			if (isParallaxDisabled()) {
-				targetX = 0;
-				targetY = 0;
-				currentX = 0;
-				currentY = 0;
-			} else {
-				currentX += (targetX - currentX) * 0.07;
-				currentY += (targetY - currentY) * 0.07;
-			}
+		let rafId: number | undefined;
+		if (
+			typeof window !== 'undefined' &&
+			window.matchMedia('(pointer: fine)').matches &&
+			window.innerWidth > 1024
+		) {
+			const animatePhoto = () => {
+				if (isParallaxDisabled()) {
+					targetX = 0;
+					targetY = 0;
+					currentX = 0;
+					currentY = 0;
+				} else {
+					currentX += (targetX - currentX) * 0.07;
+					currentY += (targetY - currentY) * 0.07;
+				}
+				rafId = requestAnimationFrame(animatePhoto);
+			};
 			rafId = requestAnimationFrame(animatePhoto);
-		};
-		rafId = requestAnimationFrame(animatePhoto);
+		}
 
 		return () => {
 			clearTimeout(timerId);
-			cancelAnimationFrame(rafId);
+			if (rafId !== undefined) cancelAnimationFrame(rafId);
 		};
 	});
 </script>
@@ -136,7 +143,7 @@
 	onmouseleave={handleHeroMouseLeave}
 >
 	<div class="hero-container">
-		<div class="hero-content blur-fade-in" style:animation-delay="0.05s">
+		<div class="hero-content">
 			<h1 class="hero-title">
 				<span class="hero-title-line hero-title-first">Cristian</span>
 				<span class="hero-title-line hero-title-last">Uribe Posada</span>
@@ -205,7 +212,7 @@
 			</div>
 		</div>
 
-		<div class="hero-media blur-fade-in" style:animation-delay="0.2s">
+		<div class="hero-media">
 			<div class="hero-photo-wrapper">
 				<div class="hero-photo-backdrop" aria-hidden="true"></div>
 				<div
@@ -225,6 +232,7 @@
 							height="500"
 							loading="eager"
 							fetchpriority="high"
+							decoding="sync"
 							class="hero-photo"
 							class:loaded={imageLoaded}
 							onload={() => (imageLoaded = true)}
