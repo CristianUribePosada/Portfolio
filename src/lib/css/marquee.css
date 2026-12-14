@@ -6,6 +6,7 @@
 	padding: 1.15rem 0;
 	overflow: hidden;
 	position: relative;
+	top: 15px;
 }
 
 [data-theme='light'] .marquee-section {

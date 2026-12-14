@@ -30,7 +30,6 @@
 	<title>Cristian Uribe | Software Developer</title>
 	<meta
 		name="description"
-		content="Portafolio profesional de Cristian Uribe, Desarrollador de Software enfocado en aplicaciones web rápidas, interfaces responsivas e integraciones de bases de datos."
 	/>
 	<link rel="icon" type="image/svg+xml" href={favicon} />
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -59,6 +58,18 @@
 	/>
 	<meta name="twitter:image" content="https://cristianuribe.vercel.app/og-banner.jpg" />
 	<meta name="twitter:image:alt" content="Cristian Uribe - Software Developer Portfolio" />
+
+	{@html `<script type="application/ld+json">${JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: 'Cristian Uribe Posada',
+		jobTitle: 'Software Developer',
+		url: 'https://cristianuribe.vercel.app',
+		sameAs: [
+			'https://github.com/CristianUribePosada',
+			'https://www.linkedin.com/in/cristian-uribe-posada/'
+		]
+	})}</script>`}
 </svelte:head>
 
 <div

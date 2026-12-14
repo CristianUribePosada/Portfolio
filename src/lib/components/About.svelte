@@ -7,9 +7,9 @@
 	const about = $derived(translations[preferences.lang].about);
 
 	let metricsContainer = $state<HTMLDivElement | null>(null);
-	let metricExperience = $state(0);
-	let metricProjects = $state(0);
-	let metricCourses = $state(0);
+	let metricExperience = $state(6);
+	let metricProjects = $state(4);
+	let metricCourses = $state(2);
 	let metricsAnimated = false;
 
 	function reveal(node: HTMLElement, delay = 0) {
@@ -42,6 +42,16 @@
 	function animateCounters() {
 		if (metricsAnimated) return;
 		metricsAnimated = true;
+
+		if (
+			typeof window !== 'undefined' &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			metricExperience = 6;
+			metricProjects = 4;
+			metricCourses = 2;
+			return;
+		}
 
 		const duration = 1400;
 		const start = performance.now();

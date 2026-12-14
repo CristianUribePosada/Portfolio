@@ -124,6 +124,10 @@
 	});
 </script>
 
+<svelte:head>
+	<link rel="preload" as="image" href={profilePhoto} fetchpriority="high" />
+</svelte:head>
+
 <section
 	id="top"
 	class="hero"
@@ -217,6 +221,10 @@
 							bind:this={imgElement}
 							src={profilePhoto}
 							alt={t.photoAlt}
+							width="400"
+							height="500"
+							loading="eager"
+							fetchpriority="high"
 							class="hero-photo"
 							class:loaded={imageLoaded}
 							onload={() => (imageLoaded = true)}

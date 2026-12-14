@@ -51,7 +51,13 @@
 							<span class="browser-dot"></span>
 						</div>
 						<div class="browser-image-wrap">
-							<img src={project.image} alt={project.imageAlt} class="browser-image" />
+							<img
+								src={project.image}
+								alt={project.imageAlt}
+								loading="lazy"
+								decoding="async"
+								class="browser-image"
+							/>
 						</div>
 					</a>
 				</div>

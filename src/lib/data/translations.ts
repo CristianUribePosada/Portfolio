@@ -85,7 +85,7 @@ export const translations: Record<Language, TranslationContent> = {
 			description:
 				'Me enfoco en crear soluciones funcionales, rápidas y mantenibles, combinando interfaces modernas en SvelteKit con persistencia de datos en Turso y SQLite, además de arquitecturas estructuradas en C# y ASP.NET Core.',
 			metrics: {
-				experience: 'meses de experiencia informal',
+				experience: 'meses de experiencia freelance',
 				projects: 'proyectos destacados',
 				courses: 'cursos realizados'
 			},

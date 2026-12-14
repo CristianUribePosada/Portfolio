@@ -76,6 +76,19 @@ const sharedLayers: Record<'es' | 'en', SkillLayer[]> = {
 				{ name: 'Excel', icon: 'vscode-icons:file-type-excel' },
 				{ name: 'Word', icon: 'vscode-icons:file-type-word' }
 			]
+		},
+		{
+			code: 'AI',
+			category: 'Inteligencia Artificial',
+			items: [
+				{ name: 'Gemini', icon: 'simple-icons:googlegemini', color: '#8E75B2' },
+				{ name: 'Claude', icon: 'simple-icons:anthropic', color: 'currentColor' },
+				{ name: 'ChatGPT', icon: 'simple-icons:openai', color: 'currentColor' },
+				{ name: 'Roo Code', icon: 'lucide:bot', color: '#60A5FA' },
+				{ name: 'OpenRouter', icon: 'lucide:network', color: '#38BDF8' },
+				{ name: 'Google AI Studio', icon: 'material-symbols:auto-awesome', color: '#60A5FA' },
+				{ name: 'GitHub Copilot', icon: 'simple-icons:githubcopilot', color: 'currentColor' }
+			]
 		}
 	],
 	en: [
@@ -133,6 +146,19 @@ const sharedLayers: Record<'es' | 'en', SkillLayer[]> = {
 				{ name: 'Terminal CMD', icon: 'codicon:terminal-cmd', color: '#E2E8F0' },
 				{ name: 'Excel', icon: 'vscode-icons:file-type-excel' },
 				{ name: 'Word', icon: 'vscode-icons:file-type-word' }
+			]
+		},
+		{
+			code: 'AI',
+			category: 'Artificial Intelligence',
+			items: [
+				{ name: 'Gemini', icon: 'simple-icons:googlegemini', color: '#8E75B2' },
+				{ name: 'Claude', icon: 'simple-icons:anthropic', color: 'currentColor' },
+				{ name: 'ChatGPT', icon: 'simple-icons:openai', color: 'currentColor' },
+				{ name: 'Roo Code', icon: 'lucide:bot', color: '#60A5FA' },
+				{ name: 'OpenRouter', icon: 'lucide:network', color: '#38BDF8' },
+				{ name: 'Google AI Studio', icon: 'material-symbols:auto-awesome', color: '#60A5FA' },
+				{ name: 'GitHub Copilot', icon: 'simple-icons:githubcopilot', color: 'currentColor' }
 			]
 		}
 	]
