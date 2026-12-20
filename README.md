@@ -2,7 +2,7 @@
 
 Sitio web personal donde presento mis proyectos, experiencia laboral, estudios y habilidades como desarrollador de software.
 
-Sitio en vivo: [cristianuribe.vercel.app](https://cristianuribe.vercel.app)
+Sitio en vivo: [cristianuribe.dev](https://cristianuribe.dev)
 
 ## Características principales
 
