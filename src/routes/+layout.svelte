@@ -38,13 +38,13 @@
 
 	<!-- Open Graph -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://cristianuribe.vercel.app" />
+	<meta property="og:url" content="https://cristianuribe.dev" />
 	<meta property="og:title" content="Cristian Uribe | Software Developer" />
 	<meta
 		property="og:description"
 		content="Portafolio profesional de Cristian Uribe, Desarrollador de Software enfocado en aplicaciones web rápidas, interfaces responsivas e integraciones de bases de datos."
 	/>
-	<meta property="og:image" content="https://cristianuribe.vercel.app/og-banner.jpg" />
+	<meta property="og:image" content="https://cristianuribe.dev/og-banner.jpg" />
 	<meta property="og:image:type" content="image/jpeg" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
@@ -57,7 +57,7 @@
 		name="twitter:description"
 		content="Portafolio profesional de Cristian Uribe, Desarrollador de Software enfocado en aplicaciones web rápidas, interfaces responsivas e integraciones de bases de datos."
 	/>
-	<meta name="twitter:image" content="https://cristianuribe.vercel.app/og-banner.jpg" />
+	<meta name="twitter:image" content="https://cristianuribe.dev/og-banner.jpg" />
 	<meta name="twitter:image:alt" content="Cristian Uribe - Software Developer Portfolio" />
 
 	{@html `<script type="application/ld+json">${JSON.stringify({
@@ -65,7 +65,7 @@
 		'@type': 'Person',
 		name: 'Cristian Uribe Posada',
 		jobTitle: 'Software Developer',
-		url: 'https://cristianuribe.vercel.app',
+		url: 'https://cristianuribe.dev',
 		sameAs: [
 			'https://github.com/CristianUribePosada',
 			'https://www.linkedin.com/in/cristian-uribe-posada/'
