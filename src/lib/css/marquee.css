@@ -42,7 +42,13 @@
 	animation: marqueeScroll 38s linear infinite;
 }
 
-.marquee-section:hover .marquee-track {
+.marquee-track.manual {
+	animation: none;
+	transform: none;
+	will-change: auto;
+}
+
+.marquee-section:hover .marquee-track:not(.manual) {
 	animation-play-state: paused;
 }
 

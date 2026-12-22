@@ -132,7 +132,7 @@ export const projectsData: Record<Language, ProjectsSectionData> = {
 		metaLabels: {
 			type: 'Tipo',
 			year: 'Año',
-			duration: 'Duración',
+			duration: 'Contexto',
 			team: 'Equipo',
 			status: 'Estado'
 		},
@@ -339,7 +339,7 @@ export const projectsData: Record<Language, ProjectsSectionData> = {
 		metaLabels: {
 			type: 'Type',
 			year: 'Year',
-			duration: 'Duration',
+			duration: 'Context',
 			team: 'Team',
 			status: 'Status'
 		},

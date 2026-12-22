@@ -12,7 +12,7 @@
 					badge: 'Contacto',
 					title: 'Hablemos',
 					description:
-						'Estoy abierto a nuevas oportunidades como desarrollador de software o frontend, en remoto o presencial en Medellín. La forma más rápida de contactar conmigo es por correo o LinkedIn.',
+						'Estoy abierto a nuevas oportunidades como desarrollador de software o frontend, en híbrido o presencial en Medellín. La forma más rápida de contactar conmigo es por correo o LinkedIn.',
 					sendEmail: 'Enviar un email',
 					downloadCv: 'Descargar HV',
 					role: 'Desarrollador de Software',
@@ -23,7 +23,7 @@
 					badge: 'Contact',
 					title: "Let's talk",
 					description:
-						'I am open to new opportunities as a software or frontend developer, remote or on-site in Medellín. The fastest way to reach me is by email or LinkedIn.',
+						'I am open to new opportunities as a software or frontend developer, hybrid or on-site in Medellín. The fastest way to reach me is by email or LinkedIn.',
 					sendEmail: 'Send an email',
 					downloadCv: 'Download CV',
 					role: 'Software Developer',

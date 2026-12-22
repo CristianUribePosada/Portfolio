@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../css/navbar.css';
+	import { slide } from 'svelte/transition';
 	import { page } from '$app/state';
 	import { preferences } from '../stores/preferences.svelte';
 	import { translations } from '../data/translations';
@@ -166,7 +167,8 @@
 		</button>
 	</nav>
 
-	<div class="mobile-menu" class:open={menuOpen}>
+	{#if menuOpen}
+		<div class="mobile-menu open" transition:slide={{ duration: 280 }}>
 		<ul class="mobile-links">
 			{#each navItems as item (item.href)}
 				<li>
@@ -231,5 +233,6 @@
 				<span>{t.cv}</span>
 			</a>
 		</div>
-	</div>
+		</div>
+	{/if}
 </header>
