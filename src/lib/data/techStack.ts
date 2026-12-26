@@ -24,5 +24,6 @@ export const techStack: TechItem[] = [
 	{ name: 'Visual Studio', icon: 'logos:visual-studio' },
 	{ name: 'VS Code', icon: 'logos:visual-studio-code' },
 	{ name: 'NetBeans', icon: 'devicon:netbeans', color: '#1B6AC6' },
-	{ name: 'Antigravity IDE', icon: 'devicon:antigravity', color: '#1F5EED' }
+	{ name: 'Antigravity IDE', icon: 'devicon:antigravity', color: '#1F5EED' },
+	{ name: 'C#', icon: 'logos:c-sharp' }
 ];

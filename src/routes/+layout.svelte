@@ -4,6 +4,7 @@
 	import Navbar from '../lib/components/Navbar.svelte';
 	import Footer from '../lib/components/Footer.svelte';
 	import { preferences } from '../lib/stores/preferences.svelte';
+	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -35,10 +36,11 @@
 	<link rel="icon" type="image/svg+xml" href={favicon} />
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 	<link rel="manifest" href="/site.webmanifest" />
+	<link rel="canonical" href={`https://cristianuribe.dev${page.url.pathname}`} />
 
 	<!-- Open Graph -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://cristianuribe.dev" />
+	<meta property="og:url" content={`https://cristianuribe.dev${page.url.pathname}`} />
 	<meta property="og:title" content="Cristian Uribe | Software Developer" />
 	<meta
 		property="og:description"

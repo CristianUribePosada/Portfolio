@@ -63,7 +63,8 @@ const sharedLayers: Record<'es' | 'en', SkillLayer[]> = {
 				{ name: 'Vercel', icon: 'simple-icons:vercel', color: 'currentColor' },
 				{ name: 'VS Code', icon: 'logos:visual-studio-code' },
 				{ name: 'Visual Studio', icon: 'logos:visual-studio' },
-				{ name: 'Antigravity IDE', icon: 'devicon:antigravity', color: '#1F5EED' }
+				{ name: 'Antigravity IDE', icon: 'devicon:antigravity', color: '#1F5EED' },
+				{ name: 'Google Search Console', icon: 'thesvg-color:google-search-console' }
 			]
 		},
 		{
@@ -134,7 +135,8 @@ const sharedLayers: Record<'es' | 'en', SkillLayer[]> = {
 				{ name: 'Vercel', icon: 'simple-icons:vercel', color: 'currentColor' },
 				{ name: 'VS Code', icon: 'logos:visual-studio-code' },
 				{ name: 'Visual Studio', icon: 'logos:visual-studio' },
-				{ name: 'Antigravity IDE', icon: 'devicon:antigravity', color: '#1F5EED' }
+				{ name: 'Antigravity IDE', icon: 'devicon:antigravity', color: '#1F5EED' },
+				{ name: 'Google Search Console', icon: 'thesvg-color:google-search-console' }
 			]
 		},
 		{
